@@ -60,6 +60,7 @@ section h2{font-family:'Bangers',Impact,'Arial Black',sans-serif;font-weight:400
 .l{flex:1;min-width:14px;border-bottom:2.5px dotted var(--ink);transform:translateY(-4px)}
 .p{white-space:nowrap}
 .p.ask{font-size:.8rem;font-style:italic}
+.fav{display:block;width:max-content;margin-top:2px;font:400 .72rem 'Bangers',Impact,'Arial Black',sans-serif;letter-spacing:.07em;color:#fff;background:var(--hot);border-radius:99px;padding:1px 9px 0}
 .stk{display:block;width:120px;max-width:34%;margin:10px 0 0;filter:drop-shadow(2px 3px 0 rgba(26,11,31,.3));animation:bob 3s ease-in-out infinite}
 .stk.r{margin-left:auto}
 footer{position:relative;text-align:center;background:var(--plum);color:#fff;padding:26px 18px 40px;border-top:5px solid var(--hot)}
@@ -98,12 +99,12 @@ footer small{display:block;opacity:.75;margin-top:12px;font-weight:400}
 <script>
 // ✏️ EDIT HERE. Item = [name, price, type, spicy]. type: "v" veg, "n" non-veg, "" none. price: number, text like "159 / 289", or null (shows "Ask")
 // An item whose name starts with "#" becomes a small sub-heading.
+// ♥ CUSTOMER FAV: items listed here get a small "Customer Fav" tag in their own category. Type the name exactly as it appears in the menu.
+const FAV=["Crispy Chicken Burger","Crispy Chicken Wrap","Paneer Makhni Sandwich","Chicken Popcorn","Honey Chilli Potato","Caramel Cold Coffee"];
 const M=[
 // "Most Selling" at the top: just type the item names exactly as they appear below - the price and veg/non-veg mark are copied automatically. A name starting with "#" is a sub-heading. The last value (1) keeps the order you type instead of sorting by price.
 ["Most Selling","",[
- "Cheese Burger","Crispy Paneer Wrap","Butter Chicken Popcorn","Chilli Garlic Hakka Noodles","Brownie with Ice Cream",
- ["#Customer Fav"],
- "Crispy Chicken Burger","Crispy Chicken Wrap","Paneer Makhni Sandwich","Chicken Popcorn","Honey Chilli Potato","Caramel Cold Coffee"],1],
+ "Cheese Burger","Crispy Paneer Wrap","Butter Chicken Popcorn","Chilli Garlic Hakka Noodles","Brownie with Ice Cream"],1],
 ["Burgers","",[
  ["#Veg Burgers"],["Junior Burger",59,"v"],["Aloo Tikki Burger",69,"v"],["Texas Burger",69,"v",1],["Cheese Burger",89,"v"],["Paneer Crispy",99,"v"],
  ["#Non-Veg Burgers"],["Big Devil Burger",109,"n",1],["Crispy Chicken Burger",129,"n"],["Chicken Kebab Burger",139,"n"],["Chicken Mountain Burger",149,"n"]]],
@@ -156,7 +157,7 @@ M.forEach(([cat,note,rawItems,keep],i)=>{
   nav.insertAdjacentHTML('beforeend',`<button data-t="s${i}" class="${i?'':'on'}">${cat}</button>`);
   menu.insertAdjacentHTML('beforeend',`<section id="s${i}"><h2>${cat}</h2>${note?`<div class="note">${note}</div>`:''}${items.map(([n,p,t,h])=>
     n[0]==='#'?`<div class="sub">${n.slice(1)}</div>`:
-    `<div class="it" data-t="${t||''}">${t?`<span class="d ${t==='n'?'n':''}"></span>`:''}<span>${n}${h?' 🌶':''}</span><i class="l"></i>${price(p)}</div>`).join('')}</section>`);
+    `<div class="it" data-t="${t||''}">${t?`<span class="d ${t==='n'?'n':''}"></span>`:''}<span>${n}${h?' 🌶':''}${FAV.includes(n)?'<small class="fav">♥ Customer Fav</small>':''}</span><i class="l"></i>${price(p)}</div>`).join('')}</section>`);
 });
 // Optional decorative stickers: put your own PNGs in a "stickers" folder. Missing files are skipped.
 const STICKERS={1:'1.png',4:'2.png',7:'3.png',12:'4.png'};
